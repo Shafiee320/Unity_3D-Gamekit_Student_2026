@@ -32,6 +32,7 @@ public class AudioTrigger : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
+        
       audioManager=GameObject.FindGameObjectWithTag("AudioManager").GetComponent<AudioManager>();
 
     }
@@ -45,11 +46,10 @@ public class AudioTrigger : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player")
-        {
-            audioManager.Play();
-            Debug.Log("playing");
-        }
+        audioManager.MusicChoicing();
+    }
         
+    
         
     }   
-}
+

@@ -25,6 +25,7 @@ public class AudioManager : MonoBehaviour
 {
    
     MusicTypes musicType;
+    StartStopSetParam startStopSetParameter;
     bool inCombat = false;
 
     [SerializeField] private EventReference combatEventRef;
@@ -59,21 +60,29 @@ public class AudioManager : MonoBehaviour
         vcaVariable = RuntimeManager.GetVCA("vca:/Music");
         vcaDictionary.Add("Master",  vcaVariable);
 
-        /*foreach (MusicData musicData in musics )
-        {
-            switch (musicData.music)
-            {
-                case MusicTypes.Zone1:
-                    Debug.Log("Zone 1");
-                    break;
-            }
-        }*/
+        
     }
 
+    
+    
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    public void MusicChoicing()
+    {
+        foreach (MusicData musicData in musics )
+        {
+            switch (musicData.music)
+            {
+                case MusicTypes.Zone1:
+                    Play(StartStopSetParam.Start);
+                    Debug.Log("Zone 1");
+                    break;
+            }
+        }
     }
 
     public void CombatState()
@@ -99,7 +108,9 @@ public class AudioManager : MonoBehaviour
         
     }
 
-    public void Play()
+    
+    
+    public void Play(StartStopSetParam startStopSetParam)
     {
       EventInstance eventInstance = RuntimeManager.CreateInstance(musics[(int)musicType].eventRef);
         /*var ei = new EventInstances();
