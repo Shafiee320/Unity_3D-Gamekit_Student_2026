@@ -1,8 +1,11 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using FMODUnity;
 using FMOD.Studio;
 using Gamekit3D;
+using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 [System.Serializable] 
 public struct MusicData
@@ -12,33 +15,59 @@ public struct MusicData
 }
 
 [System.Serializable]
-public struct EventInstances
+public struct EventInstancesStruct
 {
-    public MusicTypes music;
-    public EventInstance[] eventInstances;
+   
+    public EventInstance[] eventInstancesArray;
 }
 
 public class AudioManager : MonoBehaviour
 {
    
     MusicTypes musicType;
+    bool inCombat = false;
+
+    [SerializeField] private EventReference combatEventRef;
+    [SerializeField] float combatGracePeriod;
+    EventInstance combatEventInstance;
+    Coroutine combatCoroutine;
+    
+    Dictionary<string, VCA> vcaDictionary = new Dictionary<string, VCA>();
+    VCA vcaVariable;
     
     [SerializeField] MusicData[] musics;
-    List<EventInstances> eventInstances = new List<EventInstances>();
+    List<EventInstancesStruct> eventInstancesList = new List<EventInstancesStruct>();
     
+    public static AudioManager instance;
+    
+    private void Awake()
+    {
+        if ((instance != null) && instance != this)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        foreach (MusicData musicData in musics )
+        vcaVariable = RuntimeManager.GetVCA("vca:/Music");
+        vcaDictionary.Add("Master",  vcaVariable);
+
+        /*foreach (MusicData musicData in musics )
         {
             switch (musicData.music)
             {
                 case MusicTypes.Zone1:
-                    //runk
                     Debug.Log("Zone 1");
                     break;
             }
-        }
+        }*/
     }
 
     // Update is called once per frame
@@ -47,19 +76,47 @@ public class AudioManager : MonoBehaviour
         
     }
 
+    public void CombatState()
+    {
+        if (inCombat == false)
+        {
+            inCombat = true;
+            combatEventInstance.start();
+            combatCoroutine = StartCoroutine(CombatCoroutine());
+        }
+        else
+        {
+            StopCoroutine(combatCoroutine);
+            combatCoroutine = StartCoroutine(CombatCoroutine());
+        }
+    }
+
+    IEnumerator CombatCoroutine()
+    {
+        yield return new WaitForSeconds(combatGracePeriod);
+        combatEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        inCombat = false;
+        
+    }
+
     public void Play()
     {
-       /* EventInstance eventInstance = RuntimeManager.CreateInstance();
-        var ei = new EventInstances();
+      EventInstance eventInstance = RuntimeManager.CreateInstance(musics[(int)musicType].eventRef);
+        /*var ei = new EventInstances();
         ei.music = musicType;
-        ei.eventInstances = eventInstance;
-        eventInstances.Add(ei);
+        ei.eventInstances = eventInstancesList; 
+        eventInstancesList.Add(ei);*/
         eventInstance.start();
-        eventInstance.release();*/ 
+        eventInstance.release();
        
        //fixa med enums så att man vet vilket eventref vi syftar på
         //döp om din lista så du inte får huvudvärk
         
         Debug.Log("Play");
+    }
+
+    public void Stop()
+    {
+        Debug.Log("Stop");
     }
 }

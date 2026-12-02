@@ -9,11 +9,26 @@ public enum MusicTypes
     Zone1,
     Zone2,
     Zone3,
-} 
+}
+
+public enum StartStopSetParam
+{
+    Start,
+    Stop,
+    SetParameter,
+}
+
+[System.Serializable]
+public struct AudioTriggerSettingsStruct
+{
+    public MusicTypes musicType;
+    public StartStopSetParam startStopSetParam;
+}
+
 public class AudioTrigger : MonoBehaviour
 {
     AudioManager audioManager;
-    
+    [SerializeField] AudioTriggerSettingsStruct[] audioTriggerSettings;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -34,6 +49,7 @@ public class AudioTrigger : MonoBehaviour
             audioManager.Play();
             Debug.Log("playing");
         }
+        
         
     }   
 }
