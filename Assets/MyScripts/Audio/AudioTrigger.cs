@@ -29,7 +29,7 @@ public class AudioTrigger : MonoBehaviour
 {
     AudioManager audioManager;
     [SerializeField] AudioTriggerSettingsStruct[] audioTriggerSettings;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Awake()
     {
         
@@ -45,11 +45,14 @@ public class AudioTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
-        audioManager.MusicChoicing();
+        if (other.CompareTag("Player"))
+        {
+            foreach(AudioTriggerSettingsStruct audioTriggerSettingsStruct in audioTriggerSettings) 
+                audioManager.MusicChoicing(audioTriggerSettingsStruct.musicType);
+        }
+            
+           
     }
-        
     
-        
     }   
 

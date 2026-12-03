@@ -37,7 +37,7 @@ public class AudioManager : MonoBehaviour
     VCA vcaVariable;
     
     [SerializeField] MusicData[] musics;
-    List<EventInstancesStruct> eventInstancesList = new List<EventInstancesStruct>();
+ 
     
     public static AudioManager instance;
     
@@ -59,8 +59,6 @@ public class AudioManager : MonoBehaviour
     {
         vcaVariable = RuntimeManager.GetVCA("vca:/Music");
         vcaDictionary.Add("Master",  vcaVariable);
-
-        
     }
 
     
@@ -71,16 +69,29 @@ public class AudioManager : MonoBehaviour
         
     }
 
-    public void MusicChoicing()
+    public void MusicChoicing(MusicTypes musicTypes)
     {
         foreach (MusicData musicData in musics )
         {
             switch (musicData.music)
             {
                 case MusicTypes.Zone1:
-                    Play(StartStopSetParam.Start);
-                    Debug.Log("Zone 1");
+                    if (musicData.music == musicTypes)
+                    {
+                        Play(musicData.eventRef);
+                        Debug.Log("Zone 1");
+                    }
                     break;
+                
+                case MusicTypes.Zone2:
+                    if (musicData.music == musicTypes)
+                    {
+                        Play(musicData.eventRef);
+                        Debug.Log("Zone 2");
+                    }
+                    break;
+                
+                //Fungerar som ett dictionary med Enum som nyckel
             }
         }
     }
@@ -110,18 +121,12 @@ public class AudioManager : MonoBehaviour
 
     
     
-    public void Play(StartStopSetParam startStopSetParam)
+    public void Play(EventReference eventRef)
     {
-      EventInstance eventInstance = RuntimeManager.CreateInstance(musics[(int)musicType].eventRef);
-        /*var ei = new EventInstances();
-        ei.music = musicType;
-        ei.eventInstances = eventInstancesList; 
-        eventInstancesList.Add(ei);*/
+      EventInstance eventInstance = RuntimeManager.CreateInstance(eventRef);
+        
         eventInstance.start();
         eventInstance.release();
-       
-       //fixa med enums så att man vet vilket eventref vi syftar på
-        //döp om din lista så du inte får huvudvärk
         
         Debug.Log("Play");
     }
