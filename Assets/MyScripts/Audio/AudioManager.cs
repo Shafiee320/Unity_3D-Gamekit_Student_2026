@@ -69,14 +69,14 @@ public class AudioManager : MonoBehaviour
         
     }
 
-    public void MusicChoicing(MusicTypes musicTypes)
+    public void MusicChoicing(MusicTypes musicTypes, StartStopSetParam startStopSetParam)
     {
         foreach (MusicData musicData in musics )
         {
             switch (musicData.music)
             {
                 case MusicTypes.Zone1:
-                    if (musicData.music == musicTypes)
+                    if (musicData.music == musicTypes && startStopSetParam == StartStopSetParam.Start)
                     {
                         Play(musicData.eventRef);
                         Debug.Log("Zone 1");
@@ -84,7 +84,7 @@ public class AudioManager : MonoBehaviour
                     break;
                 
                 case MusicTypes.Zone2:
-                    if (musicData.music == musicTypes)
+                    if (musicData.music == musicTypes && startStopSetParam == StartStopSetParam.Start)
                     {
                         Play(musicData.eventRef);
                         Debug.Log("Zone 2");

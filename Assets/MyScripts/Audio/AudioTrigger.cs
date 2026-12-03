@@ -48,7 +48,7 @@ public class AudioTrigger : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             foreach(AudioTriggerSettingsStruct audioTriggerSettingsStruct in audioTriggerSettings) 
-                audioManager.MusicChoicing(audioTriggerSettingsStruct.musicType);
+                audioManager.MusicChoicing(audioTriggerSettingsStruct.musicType, audioTriggerSettingsStruct.startStopSetParam);
         }
             
            
