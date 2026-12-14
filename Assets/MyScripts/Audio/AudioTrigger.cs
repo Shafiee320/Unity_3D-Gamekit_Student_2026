@@ -37,12 +37,6 @@ public class AudioTrigger : MonoBehaviour
 
     }
     
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -50,9 +44,6 @@ public class AudioTrigger : MonoBehaviour
             foreach(AudioTriggerSettingsStruct audioTriggerSettingsStruct in audioTriggerSettings) 
                 audioManager.MusicChoicing(audioTriggerSettingsStruct.musicType, audioTriggerSettingsStruct.startStopSetParam);
         }
-            
-           
     }
-    
     }   
 

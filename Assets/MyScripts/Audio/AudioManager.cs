@@ -28,10 +28,15 @@ public class AudioManager : MonoBehaviour
     StartStopSetParam startStopSetParameter;
     bool inCombat = false;
 
+    [Header("Combat")]
     [SerializeField] private EventReference combatEventRef;
     [SerializeField] float combatGracePeriod;
     EventInstance combatEventInstance;
     Coroutine combatCoroutine;
+    
+    [Header("Death")]
+    [SerializeField] private EventReference gameOverStingerEventRef;
+    
     
     Dictionary<string, VCA> vcaDictionary = new Dictionary<string, VCA>();
     VCA vcaVariable;
@@ -118,8 +123,6 @@ public class AudioManager : MonoBehaviour
         inCombat = false;
         
     }
-
-    
     
     public void Play(EventReference eventRef)
     {
@@ -135,4 +138,13 @@ public class AudioManager : MonoBehaviour
     {
         Debug.Log("Stop");
     }
+
+    public void PlayGameOverStinger()
+    {
+        RuntimeManager.PlayOneShot(gameOverStingerEventRef);
+        Debug.Log("GameOverStinger");
+    }
+    
+ 
+    
 }
