@@ -6453,6 +6453,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2044068535}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: -90}
+--- !u!84 &164657425
+RenderTexture:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 6
+  m_Width: 390
+  m_Height: 390
+  m_AntiAliasing: 1
+  m_MipCount: -1
+  m_DepthStencilFormat: 90
+  m_ColorFormat: 4
+  m_MipMap: 0
+  m_GenerateMips: 1
+  m_SRGB: 1
+  m_UseDynamicScale: 0
+  m_UseDynamicScaleExplicit: 0
+  m_BindMS: 0
+  m_EnableCompatibleFormat: 1
+  m_EnableRandomWrite: 0
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_Dimension: 2
+  m_VolumeDepth: 1
+  m_ShadowSamplingMode: 2
 --- !u!1001 &188233729
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8077,43 +8114,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 227968139}
   m_PrefabAsset: {fileID: 0}
---- !u!84 &239734715
-RenderTexture:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 6
-  m_Width: 390
-  m_Height: 390
-  m_AntiAliasing: 1
-  m_MipCount: -1
-  m_DepthStencilFormat: 90
-  m_ColorFormat: 4
-  m_MipMap: 0
-  m_GenerateMips: 1
-  m_SRGB: 1
-  m_UseDynamicScale: 0
-  m_UseDynamicScaleExplicit: 0
-  m_BindMS: 0
-  m_EnableCompatibleFormat: 1
-  m_EnableRandomWrite: 0
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 1
-    m_WrapV: 1
-    m_WrapW: 1
-  m_Dimension: 2
-  m_VolumeDepth: 1
-  m_ShadowSamplingMode: 2
 --- !u!1001 &256629821
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8224,7 +8224,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_TargetTexture
       value: 
-      objectReference: {fileID: 2131237173}
+      objectReference: {fileID: 164657425}
     - target: {fileID: 20411076524769582, guid: 0a184feab9d4a3c47be093de5e9e2964,
         type: 3}
       propertyPath: m_projectionMatrixMode
@@ -534863,6 +534863,43 @@ ReflectionProbe:
   m_UseOcclusionCulling: 1
   m_Importance: 1
   m_CustomBakedTexture: {fileID: 0}
+--- !u!84 &882905497
+RenderTexture:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 6
+  m_Width: 390
+  m_Height: 390
+  m_AntiAliasing: 1
+  m_MipCount: -1
+  m_DepthStencilFormat: 90
+  m_ColorFormat: 4
+  m_MipMap: 0
+  m_GenerateMips: 1
+  m_SRGB: 1
+  m_UseDynamicScale: 0
+  m_UseDynamicScaleExplicit: 0
+  m_BindMS: 0
+  m_EnableCompatibleFormat: 1
+  m_EnableRandomWrite: 0
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_Dimension: 2
+  m_VolumeDepth: 1
+  m_ShadowSamplingMode: 2
 --- !u!43 &894607010
 Mesh:
   m_ObjectHideFlags: 0
@@ -1373715,7 +1373752,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_TargetTexture
       value: 
-      objectReference: {fileID: 239734715}
+      objectReference: {fileID: 882905497}
     - target: {fileID: 20411076524769582, guid: 0a184feab9d4a3c47be093de5e9e2964,
         type: 3}
       propertyPath: m_projectionMatrixMode
@@ -1576305,43 +1576342,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!84 &2131237173
-RenderTexture:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 6
-  m_Width: 390
-  m_Height: 390
-  m_AntiAliasing: 1
-  m_MipCount: -1
-  m_DepthStencilFormat: 90
-  m_ColorFormat: 4
-  m_MipMap: 0
-  m_GenerateMips: 1
-  m_SRGB: 1
-  m_UseDynamicScale: 0
-  m_UseDynamicScaleExplicit: 0
-  m_BindMS: 0
-  m_EnableCompatibleFormat: 1
-  m_EnableRandomWrite: 0
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 1
-    m_WrapV: 1
-    m_WrapW: 1
-  m_Dimension: 2
-  m_VolumeDepth: 1
-  m_ShadowSamplingMode: 2
 --- !u!1001 &2009207749824017284
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1576368,7 +1576368,7 @@ PrefabInstance:
     - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
         type: 3}
       propertyPath: musics.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
         type: 3}
@@ -1576377,8 +1576377,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
         type: 3}
+      propertyPath: musics.Array.data[1].music
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
+        type: 3}
       propertyPath: musics.Array.data[0].eventRef.Path
       value: event:/Area 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
+        type: 3}
+      propertyPath: musics.Array.data[1].eventRef.Path
+      value: event:/Test
       objectReference: {fileID: 0}
     - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
         type: 3}
@@ -1576399,6 +1576409,26 @@ PrefabInstance:
         type: 3}
       propertyPath: musics.Array.data[0].eventRef.Guid.Data4
       value: 1238721491
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
+        type: 3}
+      propertyPath: musics.Array.data[1].eventRef.Guid.Data1
+      value: -268680649
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
+        type: 3}
+      propertyPath: musics.Array.data[1].eventRef.Guid.Data2
+      value: 1175053904
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
+        type: 3}
+      propertyPath: musics.Array.data[1].eventRef.Guid.Data3
+      value: 169245102
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928001123118487467, guid: c07c0225b01a54a448f028389bf46da9,
+        type: 3}
+      propertyPath: musics.Array.data[1].eventRef.Guid.Data4
+      value: 857537128
       objectReference: {fileID: 0}
     - target: {fileID: 8995331667851128499, guid: c07c0225b01a54a448f028389bf46da9,
         type: 3}
@@ -1576480,8 +1576510,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5926079504278651831, guid: 25d3d3ff9e7624bab9ec0bc3ac485f1f,
         type: 3}
-      propertyPath: audioTriggerSettings.Array.data[0].startStopSetParam
+      propertyPath: audioTriggerSettings.Array.data[0].musicType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5926079504278651831, guid: 25d3d3ff9e7624bab9ec0bc3ac485f1f,
+        type: 3}
+      propertyPath: audioTriggerSettings.Array.data[0].startStopSetParam
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9109825268339362126, guid: 25d3d3ff9e7624bab9ec0bc3ac485f1f,
         type: 3}
