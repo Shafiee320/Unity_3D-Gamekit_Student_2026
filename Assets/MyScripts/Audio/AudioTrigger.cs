@@ -40,9 +40,23 @@ public class AudioTrigger : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-        {
-            foreach(AudioTriggerSettingsStruct audioTriggerSettingsStruct in audioTriggerSettings) 
-                audioManager.MusicChoicing(audioTriggerSettingsStruct.musicType, audioTriggerSettingsStruct.startStopSetParam);
+        { 
+            foreach (AudioTriggerSettingsStruct audioTriggerSettingsStruct in audioTriggerSettings)
+            {
+                switch (audioTriggerSettingsStruct.startStopSetParam)
+                {
+                    case StartStopSetParam.Start:
+                    if(StartStopSetParam.Start == audioTriggerSettingsStruct.startStopSetParam)
+                        audioManager.MusicChoicing(audioTriggerSettingsStruct.musicType, audioTriggerSettingsStruct.startStopSetParam); 
+                    break;
+                    
+                    case StartStopSetParam.Stop:
+                        if (StartStopSetParam.Stop == audioTriggerSettingsStruct.startStopSetParam)
+                            audioManager.StopMusic(audioTriggerSettingsStruct.musicType, audioTriggerSettingsStruct.startStopSetParam); 
+                        break;
+                }
+                
+            }
         }
     }
     }   

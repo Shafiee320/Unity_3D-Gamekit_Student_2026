@@ -9,6 +9,7 @@ namespace Gamekit3D
     [RequireComponent(typeof(NavMeshAgent))]
     public class GrenadierBehaviour : MonoBehaviour
     {
+        AudioManager audioManager;
         public enum OrientationState
         {
             IN_TRANSITION,

@@ -12,12 +12,12 @@ public struct MusicData
 {
     public MusicTypes music;
     public EventReference eventRef;
+    
 }
 
 [System.Serializable]
 public struct EventInstancesStruct
 {
-   
     public EventInstance[] eventInstancesArray;
 }
 
@@ -34,6 +34,13 @@ public class AudioManager : MonoBehaviour
     EventInstance combatEventInstance;
     Coroutine combatCoroutine;
     
+    [Header("Boss")]
+    [SerializeField] private EventReference bossEventRef;
+    EventInstance bossEventInstance;
+    string bossParamName;
+
+    private int bossStageValue;
+    
     [Header("Death")]
     [SerializeField] private EventReference gameOverStingerEventRef;
     
@@ -42,9 +49,12 @@ public class AudioManager : MonoBehaviour
     VCA vcaVariable;
     
     [SerializeField] MusicData[] musics;
- 
+
+    EventInstance myEventInstance;
+    Dictionary<string, EventInstance> activeInstances = new Dictionary<string, EventInstance>();
     
     public static AudioManager instance;
+    
     
     private void Awake()
     {
@@ -65,8 +75,6 @@ public class AudioManager : MonoBehaviour
         vcaVariable = RuntimeManager.GetVCA("vca:/Music");
         vcaDictionary.Add("Master",  vcaVariable);
     }
-
-    
     
     // Update is called once per frame
     void Update()
@@ -93,13 +101,23 @@ public class AudioManager : MonoBehaviour
                     {
                         Play(musicData.eventRef);
                         Debug.Log("Zone 2");
+                    }   
+                    break;
+                    
+                case MusicTypes.Zone3:
+                    if (musicData.music == musicTypes && startStopSetParam == StartStopSetParam.Start)
+                    {
+                        Play(musicData.eventRef);
+                        Debug.Log("Zone 3");
                     }
                     break;
+                
                 
                 //Fungerar som ett dictionary med Enum som nyckel
             }
         }
     }
+    
 
     public void CombatState()
     {
@@ -126,25 +144,75 @@ public class AudioManager : MonoBehaviour
     
     public void Play(EventReference eventRef)
     {
-      EventInstance eventInstance = RuntimeManager.CreateInstance(eventRef);
+      myEventInstance = RuntimeManager.CreateInstance(eventRef);
+      
+      activeInstances.Add(eventRef.ToString(), myEventInstance);
+      
+      
+      
+      myEventInstance.getPlaybackState(out PLAYBACK_STATE state);
+
+        if (state == PLAYBACK_STATE.STOPPED)
+        {
+            myEventInstance.start(); 
+            myEventInstance.release();
+        }
         
-        eventInstance.start();
-        eventInstance.release();
+            
         
         Debug.Log("Play");
     }
 
-    public void Stop()
+    public void StopMusic(MusicTypes musicTypes, StartStopSetParam startStopSetParam)
     {
+        myEventInstance.getPlaybackState(out PLAYBACK_STATE state);
+        Debug.Log(state.ToString());
+        
+      foreach (MusicData musicData in musics)
+          switch (musicData.music)
+          {
+              case MusicTypes.Zone2:
+                  if (startStopSetParam == StartStopSetParam.Stop && state == PLAYBACK_STATE.PLAYING && musicData.music == musicTypes)
+                  {
+                      Stop(musicData.eventRef);
+                      Debug.Log("Zone 2 stopped");
+                  }
+                  break;
+          }
+        
+    }
+
+    public void Stop(EventReference eventRef)
+    {
+        myEventInstance.getPlaybackState(out PLAYBACK_STATE state);
+        if (state == PLAYBACK_STATE.PLAYING) 
+            myEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
         Debug.Log("Stop");
+    }
+    
+    public void SetParam(MusicTypes musicTypes, StartStopSetParam startStopSetParam)
+    {
+        
     }
 
     public void PlayGameOverStinger()
     {
         RuntimeManager.PlayOneShot(gameOverStingerEventRef);
+       
         Debug.Log("GameOverStinger");
     }
-    
+
+    public void PlayBossMusic()
+    {
+        RuntimeManager.CreateInstance(bossEventRef);
+    }
+
+    public void IncrementBossStages()
+    {
+        bossStageValue++;
+        bossEventInstance.setParameterByName(bossParamName, bossStageValue);
+        
+    }
  
     
 }

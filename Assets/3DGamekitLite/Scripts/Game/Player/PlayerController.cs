@@ -654,6 +654,11 @@ namespace Gamekit3D
             m_VerticalSpeed = 0f;
             m_Respawning = true;
             m_Damageable.isInvulnerable = true;
+            
+            GameObject boss= GameObject.Find("Grenadier");
+           if (boss != null)
+            boss .GetComponentInChildren<Damageable>().ResetDamage();
+           Debug.Log("Boss " + boss);
         }
     }
 }
