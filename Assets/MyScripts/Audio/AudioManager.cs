@@ -18,7 +18,7 @@ public struct MusicData
 [System.Serializable]
 public struct EventInstancesStruct
 {
-    public EventInstance[] eventInstancesArray;
+    
 }
 
 public class AudioManager : MonoBehaviour
@@ -139,28 +139,36 @@ public class AudioManager : MonoBehaviour
         yield return new WaitForSeconds(combatGracePeriod);
         combatEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
         inCombat = false;
-        
     }
     
     public void Play(EventReference eventRef)
     {
-      myEventInstance = RuntimeManager.CreateInstance(eventRef);
-      
-      activeInstances.Add(eventRef.ToString(), myEventInstance);
-      
-      
-      
-      myEventInstance.getPlaybackState(out PLAYBACK_STATE state);
 
-        if (state == PLAYBACK_STATE.STOPPED)
-        {
+      if (activeInstances.ContainsKey(eventRef.ToString()))
+      {
+          myEventInstance=activeInstances[eventRef.ToString()];
+      }
+      
+      else 
+      {
+          myEventInstance = RuntimeManager.CreateInstance(eventRef);
+          activeInstances.Add(eventRef.ToString(), myEventInstance);
+          
+      }
+      myEventInstance.getPlaybackState(out PLAYBACK_STATE state);
+      
+      if (state == PLAYBACK_STATE.PLAYING || state == PLAYBACK_STATE.STARTING)
+      {
+          Debug.Log("Event is already playing");
+          return;
+      }
+      
+      if (state == PLAYBACK_STATE.STOPPED) 
+      {
             myEventInstance.start(); 
             myEventInstance.release();
-        }
-        
-            
-        
-        Debug.Log("Play");
+            Debug.Log("Play");
+      }
     }
 
     public void StopMusic(MusicTypes musicTypes, StartStopSetParam startStopSetParam)
