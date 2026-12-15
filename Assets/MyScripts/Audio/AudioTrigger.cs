@@ -23,6 +23,8 @@ public struct AudioTriggerSettingsStruct
 {
     public MusicTypes musicType;
     public StartStopSetParam startStopSetParam;
+    public string paramName;
+    public float paramValue;
 }
 
 public class AudioTrigger : MonoBehaviour

@@ -52,6 +52,10 @@ public class AudioManager : MonoBehaviour
 
     EventInstance myEventInstance;
     Dictionary<string, EventInstance> activeInstances = new Dictionary<string, EventInstance>();
+
+    private bool ignoreSeekSpeed;
+    private float paramValue;
+    float paramFinalValue;
     
     public static AudioManager instance;
     
@@ -76,12 +80,6 @@ public class AudioManager : MonoBehaviour
         vcaDictionary.Add("Master",  vcaVariable);
     }
     
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void MusicChoicing(MusicTypes musicTypes, StartStopSetParam startStopSetParam)
     {
         foreach (MusicData musicData in musics )
@@ -201,11 +199,13 @@ public class AudioManager : MonoBehaviour
         Debug.Log("Stop");
     }
     
-    public void SetParam(MusicTypes musicTypes, StartStopSetParam startStopSetParam)
+    public void SetParam(MusicTypes musicTypes, StartStopSetParam startStopSetParam, AudioTriggerSettingsStruct audioTriggerSettings)
     {
-        
-    }
+       string parameterName=audioTriggerSettings.paramName;
 
+       myEventInstance.setParameterByName(audioTriggerSettings.paramName, audioTriggerSettings.paramValue, ignoreSeekSpeed=false);
+    }
+    
     public void PlayGameOverStinger()
     {
         RuntimeManager.PlayOneShot(gameOverStingerEventRef);
