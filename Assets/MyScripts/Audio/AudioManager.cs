@@ -143,26 +143,29 @@ public class AudioManager : MonoBehaviour
     
     public void Play(EventReference eventRef)
     {
-
+        //Checks if the event already exists
       if (activeInstances.ContainsKey(eventRef.ToString()))
       {
           myEventInstance=activeInstances[eventRef.ToString()];
       }
       
+      //If it doesn't it creates a new instance and adds it to the dictionary
       else 
       {
           myEventInstance = RuntimeManager.CreateInstance(eventRef);
           activeInstances.Add(eventRef.ToString(), myEventInstance);
           
       }
+      //Checks the playback state 
       myEventInstance.getPlaybackState(out PLAYBACK_STATE state);
       
+      //if the event is starting or active send a debug
       if (state == PLAYBACK_STATE.PLAYING || state == PLAYBACK_STATE.STARTING)
       {
           Debug.Log("Event is already playing");
           return;
       }
-      
+      //if the event isn't playing start the event
       if (state == PLAYBACK_STATE.STOPPED) 
       {
             myEventInstance.start(); 
