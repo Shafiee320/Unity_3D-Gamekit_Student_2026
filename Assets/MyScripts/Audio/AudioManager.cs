@@ -58,7 +58,7 @@ public class AudioManager : MonoBehaviour
     float paramFinalValue;
     
     public static AudioManager instance;
-    
+        
     
     private void Awake()
     {
@@ -199,11 +199,26 @@ public class AudioManager : MonoBehaviour
         Debug.Log("Stop");
     }
     
-    public void SetParam(MusicTypes musicTypes, StartStopSetParam startStopSetParam, AudioTriggerSettingsStruct audioTriggerSettings)
+    public void SetParam(AudioTriggerSettingsStruct audioTriggerSettings)
     {
-       string parameterName=audioTriggerSettings.paramName;
+        foreach (MusicData musicData in musics)
+        {
+            if (musicData.music == audioTriggerSettings.musicType)
+            {
+                string key = musicData.eventRef.ToString();
 
-       myEventInstance.setParameterByName(audioTriggerSettings.paramName, audioTriggerSettings.paramValue, ignoreSeekSpeed=false);
+                if (activeInstances.TryGetValue(key, out myEventInstance))
+                {
+                    myEventInstance.setParameterByName(audioTriggerSettings.paramName, audioTriggerSettings.paramValue);
+                    Debug.Log("Parameter is set: " + audioTriggerSettings.paramName +paramValue);
+                }
+                
+            }   
+        }
+        
+      /* string parameterName=audioTriggerSettings.paramName;
+       myEventInstance.setParameterByName(audioTriggerSettings.paramName, audioTriggerSettings.paramValue, ignoreSeekSpeed=false);*/
+      
     }
     
     public void PlayGameOverStinger()

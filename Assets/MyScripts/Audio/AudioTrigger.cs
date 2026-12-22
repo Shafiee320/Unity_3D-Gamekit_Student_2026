@@ -34,7 +34,7 @@ public class AudioTrigger : MonoBehaviour
     
     void Awake()
     {
-        
+            
       audioManager=GameObject.FindGameObjectWithTag("AudioManager").GetComponent<AudioManager>();
 
     }
@@ -55,6 +55,9 @@ public class AudioTrigger : MonoBehaviour
                     case StartStopSetParam.Stop:
                         if (StartStopSetParam.Stop == audioTriggerSettingsStruct.startStopSetParam)
                             audioManager.StopMusic(audioTriggerSettingsStruct.musicType, audioTriggerSettingsStruct.startStopSetParam); 
+                        break;
+                    case StartStopSetParam.SetParameter:
+                        audioManager.SetParam(audioTriggerSettingsStruct);
                         break;
                 }
                 
