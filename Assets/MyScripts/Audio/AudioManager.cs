@@ -124,6 +124,7 @@ public class AudioManager : MonoBehaviour
             inCombat = true;
             combatEventInstance.start();
             combatCoroutine = StartCoroutine(CombatCoroutine());
+            Debug.Log("Combat");
         }
         else
         {
